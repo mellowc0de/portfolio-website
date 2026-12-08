@@ -1,271 +1,85 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Adam Ray Alcala - Portfolio</title>
-    <link rel="stylesheet" href="./style.css"/>
-    <script src="./script.js"></script>
-  </head>
-  <body>
-    <!-- Navigation Bar -->
-    <nav>
-      <div id="home">
-        <div class="profile_name">
-          Adam Ray Alcala
-          <div class="contact_info">
-            <img src="./html_finalprojimages/envelope.png" alt="https://icons8.com/icon/124377/circled-envelope"/>
-          adamalcala1988@gmail.com
-        </div>
-        <div style="clear:both;"></div>
-        <!--
-        <div class="contact_info">
-          <img src="html_finalprojimages/phone.png" alt="https://icons8.com/icon/124377/circled-envelope"/>
-          +14084393454
-
-        </div>
-        -->
-        </div>
-        <div class="topdiv">
-          <a class="topmenu" href="#about-me">About Me</a>
-          <!-- Add the links for Skills, Projects and Recommendation here -->
-          <a class="topmenu" href="#skills">Skills</a>
-          <a class="topmenu" href="#projects">Projects</a>
-          <a class="topmenu" href="#recommendations">Recommendations</a>
-        </div>
-      </div>    
-    </nav>
-
-    <!-- About Me -->
-    <section id="about-me" class="container">
-      <div>
-        <img src="./08-22-29-904_512.gif" class="profile_image"/>
-      </div>
-
-      <div>
-          <h1>
-            Hi, I'm Adam Alcala! <img src="./html_finalprojimages/waving-hand.png" width="60px"/>
-          </h1>
-          <div>
-            <p>
-              I am a full-stack developer with 11+ years of experience across frontend, backend, and cloud infrastructure. 
-              I specialize in building scalable web applications, automating cloud environments, and designing API-driven systems.
-              My experience includes developing applications and VPC automation at IBM, working extensively with AWS, IBM Cloud, and Linode, and integrating IBM Watson services such as Watson Assistant as well as watsonx. 
-              I am comfortable owning projects end-to-end — from architecture and implementation to deployment and operations.
-            </p>
-          </div>
-      </div>
-    </section>
-              
-    <!-- Skills -->
-    <section id="skills">
-      <h2>Skills</h2>
-      <div style="clear:both;"></div>
-
-      <div class="all_skills">
-        <div class="skill">
-          <img src="./html_finalprojimages/html5.png"/>
-          <h6>HTML</h6>
-          <p>11 years experience</p>
-        </div>  
-
-        <div class="skill">
-          <img src="./html_finalprojimages/js.jpeg"/>
-          <h6>JavaScript</h6>
-          <p>11 years experience</p>
-        </div>  
-
-        <!-- Add more skills here -->
-        <div class="skill">
-            <img src="./html_finalprojimages/CSS3.png"/>
-            <h6>CSS3</h6>
-            <p>11 years experience</p>
-        </div>
-
-        <div class="skill">
-            <img src="./html_finalprojimages/python-logo-only.png"/>
-            <h6>Python</h6>
-            <p>9 years experience</p>
-        </div>
-
-        <div class="skill">
-            <img src="./html_finalprojimages/GitHub_Invertocat_Black_Clearspace.png"/>
-            <h6>GitHub</h6>
-            <p>9 years experience</p>
-        </div>
-
-        <div class="skill">
-            <img src="./html_finalprojimages/java.png"/>
-            <h6>Java</h6>
-            <p>11 years experience</p>
-        </div>  
-
-        <div class="skill">
-            <img src="./html_finalprojimages/Gnu-bash-logo.svg"/>
-            <h6>Bash</h6>
-            <p>11 years experience</p>
-        </div>  
-
-        <div class="skill">
-            <img src="./html_finalprojimages/docker-logo-blue.png"/>
-            <h6>Docker</h6>
-            <p>5 years experience</p>
-        </div>  
-
-        <div class="skill">
-            <img src="./html_finalprojimages/podman-3-logo-266w-253h.png"/>
-            <h6>Podman</h6>
-            <p>2 years experience</p>
-        </div>  
-
-        <div class="skill">
-            <img src="./html_finalprojimages/kubernetes-logo.png"/>
-            <h6>Kubernetes</h6>
-            <p>1 years experience</p>
-        </div>  
-
-        <div class="skill">
-            <img src="./html_finalprojimages/django-logo.png"/>
-            <h6>Django</h6>
-            <p>6 years experience</p>
-        </div>
-
-      </div>
-    </section>
-          
-    <!-- Projects -->
-    <section class="projects" id="projects">
-      <h2>
-        Projects
-      </h2>
-      <div style="clear:both;"></div>
-
-        <div id="projects-container" class="projects-container">
-          <div class="project-card">
-            <h3>Chatbot</h3>
-            <ul>
-              <li>Developed a chatbot using HTML, CSS, JavaScript and IBM Watson Studio to assist with knowledge resources needed for customer ticket support.</li>
-              <div class="badges">
-                <span class="badge-internal">Internal</span>
-                <span class="badge-ibm">IBM</span>
-              </div>
-            </ul>
-          </div>
-          <hr>
-          <div class="project-card">
-            <h3>Slack Bot</h3>
-            <ul>
-              <li>Developed and deployed a Slack bot that listened for specified command calls that reponded with Infrastructure data for hardware assistance and troubleshooting.</li>
-              <div class="badges">
-                <span class="badge-internal">Internal</span>
-                <span class="badge-ibm">IBM</span>
-              </div>
-            </ul>
-          </div>
-          <hr>
-          <div class="project-card">
-            <h3>Server Bring-up</h3>
-            <ul>
-              <li>Built automation scripts to streamline Linux server setup, configuration, and repeatable bring-up workflows.</li>
-              <div class="badges">
-                <span class="badge-github">GitHub</span>
-              </div>            
-            </ul>
-          </div>
-          <hr>
-          <div class="project-card">
-            <h3>NextGen Bringup Dashboard</h3>
-            <ul>
-              <li>Created a styled multi-page website with authentication to assist with VPC bringup tasks, automation troubleshooting, command compiling (ipmitool, APIs, shell, awk, grep, etc.), and document sourcing.  </li>
-              <div class="badges">
-                <span class="badge-internal">Internal</span>
-                <span class="badge-ibm">IBM</span>
-              </div>
-            </ul>
-          </div>
-          <hr>
-          <div class="project-card">
-            <h3>keywait</h3>
-            <ul>
-              <li>Developed a lightweight Python utility for command-line applications that introduces interactive pause points, allowing users to continue execution or exit cleanly during scripts, tooling workflows, and debugging sessions.  </li>
-              <div class="badges">
-                <span class="badge-github">GitHub</span>
-              </div>
-            </ul>
-          </div>
-        </div>
-    </section>
-    <div style="clear:both;"></div>
-
-    <!-- Recommendations -->
-    <section id="recommendations">
-        <h2>Recommendations</h2>
-        <div style="clear:both;"></div>
-        <div class="all_recommendations" id="all_recommendations">
-    
-        <!-- New Recommendation 1: Application Development & Architecture -->
-        <div class="recommendation">
-            <span>&#8220;</span>
-            Adam demonstrates a deep understanding of modern application architecture, best practices. His ability to translate complex requirements into clean, maintainable, and scalable code is exceptional.
-            Any team would greatly benefit from Adam's expertise.
-            <span>&#8221;</span>
-        </div>
-    
-        <!-- New Recommendation 2: Cloud, Datacenter, VPC Infrastructure -->
-        <div class="recommendation">
-            <span>&#8220;</span>
-            Adam has an outstanding knowledge set of datacenter operations and VPC infrastructure.
-            His ability to orchestrate network topologies, IAM policies, and environment lifecycles has significantly improved our deployment velocity.
-            Adam is the engineer you want when reliability and precision truly matter.
-            <span>&#8221;</span>
-        </div>
-    
-        <!-- New Recommendation 3: Internal Tooling & Automation -->
-        <div class="recommendation">
-            <span>&#8220;</span>
-            Adam builds impactful internal tools that streamline engineering workflows and boost team productivity. 
-            His automation solutions remove repetitive tasks, reduce errors, and address friction points with elegant, well-designed systems. 
-            His work has become essential to our team's efficiency.
-            <span>&#8221;</span>
-        </div>
-    
-        <!-- New Recommendation 4: Leadership & Mentorship -->
-        <div class="recommendation">
-            <span>&#8220;</span>
-            Adam brings strong leadership instincts to every project he touches.
-            He mentors junior developers with patience, sets high technical standards, and communicates complex concepts with clarity.
-            His ability to guide a team through difficult technical decisions while keeping morale high is rare.
-            <span>&#8221;</span>
-        </div>
-    
-        </div>
-    </section>
-
-    <!-- Recommendation Form -->
-    <section id="contact">
-      <div class="flex_center">
-        <fieldset>
-          <legend class="introduction">Leave a Recommendation</legend>          
-          <input type="text" placeholder="Name (Optional)"> <br/>
-          <textarea id="new_recommendation" cols="500" rows="10" placeholder="Message"></textarea>
-          <div class="flex_center">
-            <button id="recommend_btn" onclick="addRecommendation()">Submit</button>
-          </div>
-        </fieldset>
-      </div>
-    </section>
-
-    <div class="iconbutton">
-      <a href="#home">
-        <!--Add the code here for the logo to appear and the icon to be actionable-->
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" width="63px">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      </a>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adam Ray Alcala | Web Development & Cloud Automation</title>
+  <meta name="description" content="Web applications, APIs, cloud automation, and internal tools. Work with Adam Ray Alcala, a full-stack developer with 11+ years of engineering experience.">
+  <meta name="theme-color" content="#123b3b">
+  <link rel="canonical" href="https://adamrayalcala.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adam Ray Alcala | Web Development & Cloud Automation">
+  <meta property="og:description" content="Full-stack development and cloud automation, from the first idea to the systems behind it.">
+  <meta property="og:url" content="https://adamrayalcala.net/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body id="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Adam Ray Alcala, home"><span class="brand-mark" aria-hidden="true">a<span>.</span></span><span>Adam Ray Alcala</span></a>
+      <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#projects">Work</a><a href="#about-me">About</a><a class="nav-contact" href="#contact">Let’s talk</a></nav>
     </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Independent development & consulting</p>
+        <h1 id="hero-title">Less friction.<br>Better systems.<br><span>More possibility.</span></h1>
+        <p class="hero-intro">I’m Adam, a full-stack developer connecting thoughtful web applications with the cloud infrastructure behind them.</p>
+        <p class="hero-detail">Bring me the product you want to build, the workflow slowing your team down, or the systems that need to work together.</p>
+        <div class="actions"><a class="button button-primary" href="#contact">Discuss your project</a><a class="text-link" href="#projects">Explore my work</a></div>
+      </div>
+      <div class="systems-art" role="img" aria-label="From interface to infrastructure: web applications, API integrations, and cloud automation">
+        <div class="art-topline"><span>FROM IDEA TO OPERATION</span><span>[ a. ]</span></div>
+        <div class="art-orbit"></div>
+        <div class="system-layer layer-interface"><span class="layer-symbol">&lt;/&gt;</span><div><span class="layer-label">THE EXPERIENCE</span><strong>Web applications</strong><span>Interfaces people can use.</span></div><span class="layer-square"></span></div>
+        <div class="system-connector"></div>
+        <div class="system-layer layer-api"><span class="layer-symbol">{ }</span><div><span class="layer-label">THE CONNECTION</span><strong>APIs & integrations</strong><span>Tools that work together.</span></div><span class="layer-square"></span></div>
+        <div class="system-connector"></div>
+        <div class="system-layer layer-cloud"><span class="layer-symbol">&gt;_</span><div><span class="layer-label">THE FOUNDATION</span><strong>Cloud & automation</strong><span>Repeatable by design.</span></div><span class="layer-square"></span></div>
+        <div class="art-bottomline"><span>One connected system.</span><span>Built with purpose.</span></div>
+      </div>
+    </section>
+    <div class="experience-strip wrap" aria-label="Experience highlights"><p><strong>11+ years</strong><span>across the stack</span></p><p><strong>IBM</strong><span>application & VPC experience</span></p><p><strong>End to end</strong><span>architecture through operations</span></p></div>
 
-    <div class="popup" id="popup" class="flex_center">
-      <img src="./html_finalprojimages/checkmark--outline.svg"/>
-      <h3><!-- Add appropriate text here-->Thank you for providing your recommendation!</h3>
-      <button onclick="showPopup(false)">Ok</button>
-    </div>
-  </body>
+    <section class="section wrap" id="services" aria-labelledby="services-title">
+      <div class="section-heading"><div><p class="eyebrow">How I can help</p><h2 id="services-title">Build what’s next.<br>Improve what’s already there.</h2></div><p>Practical engineering for the customer-facing product and the work happening behind the scenes.</p></div>
+      <div class="services-grid">
+        <article class="service"><span class="service-icon" aria-hidden="true">&lt;/&gt;</span><h3>Web applications & APIs</h3><p>Turn an idea or a disconnected process into a usable application, with the interfaces and integrations it needs.</p><ul><li>Full-stack application development</li><li>API design and service integrations</li><li>Authenticated dashboards and portals</li></ul><a href="#contact" class="text-link" data-service="Web applications and APIs">Talk about your application</a></article>
+        <article class="service"><span class="service-icon" aria-hidden="true">&gt;_</span><h3>Cloud automation & tools</h3><p>Make recurring infrastructure work repeatable and give your team better tools for its day-to-day operations.</p><ul><li>Cloud and Linux workflow automation</li><li>Internal tools and command-line utilities</li><li>Deployment and operational workflows</li></ul><a href="#contact" class="text-link" data-service="Cloud automation and internal tools">Talk about your workflow</a></article>
+      </div>
+    </section>
+
+    <section class="work-section" id="projects" aria-labelledby="work-title"><div class="wrap section">
+      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-title">Engineering for real workflows.</h2></div><p>A selection of applications and tools I’ve built. Internal IBM projects are described at a high level.</p></div>
+      <article class="featured-project">
+        <div class="project-copy"><p class="project-type">Internal IBM project · Web application</p><h3>NextGen Bringup Dashboard</h3><p class="project-lead">A central workspace for complex infrastructure tasks.</p><p>I built an authenticated, multi-page application to support VPC bring-up: troubleshooting automation, compiling commands, and finding documentation in one place.</p><dl><dt>The work</dt><dd>Interface development, authentication, command workflows, and documentation access.</dd><dt>The toolkit</dt><dd>APIs, shell, ipmitool, awk, and grep.</dd></dl><details><summary>More about this project</summary><p>The dashboard brought command preparation and reference material into a shared interface for infrastructure work. It supported VPC bring-up tasks and automation troubleshooting. Internal source code and screens are not published here.</p></details></div>
+        <div class="workflow-visual"><p class="diagram-label">WORKFLOW OVERVIEW</p><div class="workflow-inputs"><span>VPC tasks</span><span>Documentation</span><span>Commands</span></div><div class="diagram-line" aria-hidden="true"></div><div class="workflow-hub"><span class="hub-icon" aria-hidden="true">a.</span><strong>Bringup Dashboard</strong><span>One workspace for the workflow</span></div><div class="diagram-line" aria-hidden="true"></div><div class="workflow-output"><span aria-hidden="true">&gt;_</span><span>Prepare. Troubleshoot. Execute.</span></div><p class="diagram-note">Conceptual workflow · not a product screenshot</p></div>
+      </article>
+      <div class="project-grid">
+        <article class="project"><p class="project-type">Internal IBM project · Integration</p><h3>Infrastructure, inside Slack.</h3><p>Developed and deployed a bot that responded to commands with infrastructure data for hardware assistance and troubleshooting.</p><div class="tags"><span>Slack bot</span><span>Infrastructure tooling</span></div><details><summary>Project details</summary><p>The bot made infrastructure information accessible through command calls in Slack, supporting hardware troubleshooting without a separate application interface.</p></details></article>
+        <article class="project"><p class="project-type">Internal IBM project · Support tooling</p><h3>A shorter path to support knowledge.</h3><p>Built a chatbot to help surface knowledge resources used in customer ticket support, combining a web interface with IBM Watson Studio.</p><div class="tags"><span>JavaScript</span><span>IBM Watson Studio</span></div><details><summary>Project details</summary><p>I developed the chatbot using HTML, CSS, and JavaScript with IBM Watson Studio to assist with knowledge resources for customer support workflows.</p></details></article>
+        <article class="project"><p class="project-type">Automation · Linux</p><h3>Repeatable server bring-up.</h3><p>Built scripts for Linux server setup and configuration, turning recurring bring-up tasks into repeatable automation workflows.</p><div class="tags"><span>Linux</span><span>Automation</span></div><details><summary>Project details</summary><p>This work focuses on scripting server setup and configuration steps so recurring bring-up workflows can be performed consistently.</p></details></article>
+        <article class="project"><p class="project-type">Developer tooling · Python</p><h3>A little more control at the command line.</h3><p>Created <code>keywait</code>, a lightweight Python utility that adds interactive pause points to scripts, tools, and debugging sessions.</p><div class="tags"><span>Python</span><span>Command-line utility</span></div><details><summary>Project details</summary><p>The utility lets a user continue execution or exit cleanly at defined points, making interactive command-line workflows easier to control.</p><p><a class="text-link" href="https://github.com/mellowc0de/keywait">View keywait on GitHub</a></p></details></article>
+      </div>
+      <p class="work-footer">Explore more of my technical work on <a class="text-link" href="https://github.com/mellowc0de">GitHub</a>.</p>
+    </div></section>
+
+    <section class="section wrap about-section" id="about-me" aria-labelledby="about-title">
+      <div class="about-heading"><p class="eyebrow">Your engineering partner</p><h2 id="about-title">The application.<br>The infrastructure.<br><span>The whole picture.</span></h2><a class="text-link" href="https://github.com/mellowc0de">Find me on GitHub</a></div>
+      <div class="about-copy"><p class="large-copy">I’m Adam Ray Alcala, a developer with 11+ years of experience spanning frontend, backend, and cloud infrastructure.</p><p>My experience includes building applications and VPC automation at IBM, working with AWS, IBM Cloud, and Linode, and integrating IBM Watson services including Watson Assistant and watsonx.</p><p>I’m comfortable owning the whole path from architecture and implementation to deployment and operations. That perspective helps connect the experience people see with the systems it depends on.</p><div id="skills" class="toolkit"><h3>Tools I work with</h3><dl><dt>Applications</dt><dd>JavaScript, HTML, CSS, Python, Django, Java</dd><dt>Infrastructure</dt><dd>AWS, IBM Cloud, Linode, Linux, Bash</dd><dt>Delivery</dt><dd>GitHub, Docker, Podman, Kubernetes</dd></dl></div></div>
+    </section>
+
+    <section class="process-section" aria-labelledby="process-title"><div class="section wrap"><div class="section-heading"><div><p class="eyebrow">Working together</p><h2 id="process-title">A clear path from problem to build.</h2></div></div><div class="process-grid"><article><h3>Understand the problem</h3><p>Start with your users, your current workflow, and what a successful result needs to look like.</p></article><article><h3>Define the right scope</h3><p>Agree on a practical approach, clear priorities, and a focused first milestone.</p></article><article><h3>Build with the handoff in mind</h3><p>Keep implementation, deployment, and ongoing operation connected throughout the work.</p></article></div></div></section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap section contact-grid">
+      <div><p class="eyebrow">Let’s build something useful</p><h2 id="contact-title">What’s getting<br>in your way?</h2><p>A new application, a manual workflow, or a system that needs a better connection. Tell me where you want to go.</p><a class="contact-email" href="mailto:adamalcala1988@gmail.com">adamalcala1988@gmail.com</a><p class="contact-note">Prefer to keep it simple? Email me directly.</p></div>
+      <form id="inquiry-form"><h3>Start a project conversation</h3><label for="service">What do you need help with?</label><select name="service" id="service"><option>Web applications and APIs</option><option>Cloud automation and internal tools</option><option>Both — let’s connect the pieces</option><option>I’d like help defining the scope</option></select><label for="project-message">A little about your project</label><textarea name="message" id="project-message" rows="4" maxlength="1800" required placeholder="What are you building or improving? Include your goals and timing, if you know them."></textarea><button class="button button-light" type="submit" disabled>Open email draft</button><p class="form-note">Opens your email app with a draft. Nothing is sent or stored on this website.</p><p id="form-status" role="status" aria-live="polite"></p><noscript><p>Email me directly at the address alongside this form. The draft builder requires JavaScript.</p></noscript></form>
+    </div></section>
+  </main>
+  <footer class="wrap site-footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">a<span>.</span></span><span>Adam Ray Alcala</span></a><p>Thoughtful software. Useful systems.</p><a href="#home" class="text-link">Back to top</a></footer>
+</body>
 </html>

@@ -1,28 +1,33 @@
-function addRecommendation() {
-  // Get the message of the new recommendation
-  let recommendation = document.getElementById("new_recommendation");
-  // If the user has left a recommendation, display a pop-up
-  if (recommendation.value != null && recommendation.value.trim() != "") {
-    console.log("New recommendation added");
-    //Call showPopup here
-    showPopup(true);
+const inquiryForm = document.querySelector('#inquiry-form');
+const serviceSelect = document.querySelector('#service');
+const projectMessage = document.querySelector('#project-message');
+const formStatus = document.querySelector('#form-status');
 
-    // Create a new 'recommendation' element and set it's value to the user's message
-    var element = document.createElement("div");
-    element.setAttribute("class","recommendation");
-    element.innerHTML = "\<span\>&#8220;\</span\>" + recommendation.value + "\<span\>&#8221;\</span\>";
-    // Add this element to the end of the list of recommendations
-    document.getElementById("all_recommendations").appendChild(element); 
-    
-    // Reset the value of the textarea
-    recommendation.value = "";
-  }
-}
+document.querySelectorAll('[data-service]').forEach((link) => {
+  link.addEventListener('click', () => {
+    serviceSelect.value = link.dataset.service;
+  });
+});
 
-function showPopup(bool) {
-  if (bool) {
-    document.getElementById('popup').style.visibility = 'visible'
-  } else {
-    document.getElementById('popup').style.visibility = 'hidden'
+inquiryForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const message = projectMessage.value.trim();
+  if (!message) {
+    projectMessage.setCustomValidity('Please share a little about your project.');
+    projectMessage.reportValidity();
+    return;
   }
-}
+  const subject = `Project inquiry: ${serviceSelect.value}`;
+  const body = `Hi Adam,\n\nI'm interested in ${serviceSelect.value.toLowerCase()}.\n\n${message}\n\n`;
+  formStatus.textContent = 'Your email draft is ready to open. If your email app doesn’t open, email adamalcala1988@gmail.com directly. Your message is still here to copy.';
+  window.location.href = `mailto:adamalcala1988@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
+projectMessage.addEventListener('input', () => {
+  projectMessage.setCustomValidity('');
+  formStatus.textContent = '';
+});
+
+// Keep the button disabled until submission handling is installed.
+// Without JavaScript, the direct email link remains available.
+inquiryForm.querySelector('button[type="submit"]').disabled = false;
