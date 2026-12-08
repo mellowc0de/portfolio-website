@@ -1,32 +1,61 @@
 name: Deploy Portfolio to S3
 
-# Trigger workflow on pushes to main
+# Publish only the source branch.
 on:
   push:
     branches:
       - source
 
+permissions:
+  contents: read
+
+concurrency:
+  group: production-portfolio
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       # Step 1: Check out the repo
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate before deployment
+        run: |
+          python3 .github/scripts/version-assets.py --check
+          node --check script.js
 
       # Step 2: Configure AWS credentials using secrets
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION }}
 
-      # Step 3: Sync files to S3
-      - name: Deploy to S3
+      # Publish assets first so the new page never references missing files.
+      - name: Deploy assets to S3
+        env:
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
         run: |
-          aws s3 sync . s3://${{ secrets.S3_BUCKET }} \
+          aws s3 sync . "s3://${S3_BUCKET}" \
             --delete \
             --exclude ".git/*" \
-            --exclude ".github/*"
+            --exclude ".github/*" \
+            --exclude "README.md" \
+            --exclude ".gitattributes" \
+            --exclude "index.html"
+
+      # Browsers should revalidate the entry page; assets have unique URLs.
+      - name: Publish entry page last
+        env:
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+        run: |
+          aws s3 cp index.html "s3://${S3_BUCKET}/index.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public, max-age=0, must-revalidate"

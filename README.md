@@ -16,6 +16,8 @@ Open http://127.0.0.1:4173. You can also open `index.html` directly. Google Font
 
 Edit the services and project descriptions in `index.html`, visual styles in `style.css`, and the email draft behavior in `script.js`.
 
+After editing CSS or JavaScript, run `python .github/scripts/version-assets.py` and commit the generated files in `assets/` together with `index.html`. Filenames include a content hash so browsers and CloudFront do not combine a new page with cached old code. Keep prior versioned assets while cached pages might still reference them. The original `style.css` and `script.js` remain available for older page versions.
+
 The inquiry form opens the visitor's email app. It does not send email, save submissions, or require AWS credentials. Visitors can also use the direct email link. If a backend or form service is added later, update the form's explanation to reflect its actual behavior.
 
 Project descriptions are based on the original portfolio. The workflow illustration is conceptual, not a screenshot of an internal IBM application. Add named testimonials, public project links, or measured outcomes only once their wording and permission to publish have been confirmed.
@@ -24,6 +26,7 @@ Project descriptions are based on the original portfolio. The workflow illustrat
 
 ```sh
 node --check script.js
+python .github/scripts/version-assets.py --check
 git diff --check
 ```
 
@@ -32,6 +35,10 @@ Check navigation, expandable project details, inquiry validation, and service se
 ## Publishing
 
 Changes on a feature branch are local previews until pushed and merged into `source`. A push to `source` triggers the existing S3 deployment workflow. The redesign uses the same static HTML/CSS/JavaScript structure; no hosting migration is required.
+
+PRs run asset-version and JavaScript syntax checks. Deployment repeats these checks, serializes production runs, uploads assets first, and publishes the entry page last with a browser revalidation header. Existing CloudFront cache policies may impose their own minimum TTL; an immediate global HTML refresh requires invalidating `/` and `/index.html` on the distribution. No distribution permissions or cache policies are changed by this repository.
+
+To roll back, revert the relevant squash commit through a PR into `source`; the deployment workflow republishes the previous page and asset references.
 
 ## Tech Stack
 
