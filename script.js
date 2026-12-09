@@ -19,7 +19,7 @@ inquiryForm.addEventListener('submit', (event) => {
   }
   const subject = `Project inquiry: ${serviceSelect.value}`;
   const body = `Hi Adam,\n\nI'm interested in ${serviceSelect.value.toLowerCase()}.\n\n${message}\n\n`;
-  formStatus.textContent = 'Your email draft is ready to open. If your email app doesn’t open, email adamalcala1988@gmail.com directly. Your message is still here to copy.';
+  formStatus.textContent = 'Your email draft is ready to open. If your email app doesn’t open, try the “Email me directly” link. Your message is still here to copy.';
   window.location.href = `mailto:adamalcala1988@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 
