@@ -49,6 +49,8 @@ jobs:
             --exclude ".github/*" \
             --exclude "README.md" \
             --exclude ".gitattributes" \
+            --exclude "proposals/index.html" \
+            --exclude "proposals/" \
             --exclude "index.html"
 
       # Browsers should revalidate the entry page; assets have unique URLs.
@@ -56,6 +58,11 @@ jobs:
         env:
           S3_BUCKET: ${{ secrets.S3_BUCKET }}
         run: |
+          for entry in proposals/index.html proposals/; do
+            aws s3api put-object --bucket "${S3_BUCKET}" --key "$entry" \
+              --body proposals/index.html --content-type "text/html; charset=utf-8" \
+              --cache-control "public, max-age=0, must-revalidate"
+          done
           aws s3 cp index.html "s3://${S3_BUCKET}/index.html" \
             --content-type "text/html; charset=utf-8" \
             --cache-control "public, max-age=0, must-revalidate"

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.auth.us-east-1.amazoncognito.com https://*.execute-api.us-east-1.amazonaws.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Project proposals | Adam Ray Alcala</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="./portal.v1.css">
+<script type="module" src="./portal.v1.js"></script>
+</head>
+<body><header><a href="../">Adam Ray Alcala</a><button id="logout" hidden>Sign out</button></header>
+<main><p class="category">Consulting / Project proposals</p>
+<h1>Plan your project</h1>
+<p id="intro">Tell me what you want to build and what success would look like. I’ll review your brief and publish a proposed scope, milestones, and next steps in your private workspace.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<noscript>Enable JavaScript to use the secure portal.</noscript>
+<button id="login" hidden>Sign in or create an account</button>
+<section id="workspace" hidden><div class="bar"><h2 id="listTitle">Your proposals</h2><button class="secondary" id="refresh">Refresh list</button></div>
+<ul id="list"></ul><button id="more" class="secondary" hidden>Show more</button>
+<button id="start">Start a project brief</button></section>
+<section id="intake" hidden><h2>Project brief</h2>
+<form id="brief">
+<fieldset><legend>1. Describe the idea</legend>
+<label>Project name<input name="title" required maxlength="120" placeholder="A short working title"></label>
+<label>What problem are you solving?<textarea name="problem" required maxlength="2000" placeholder="What happens today, and where does it break down?"></textarea></label>
+<label>Who will use it?<textarea name="users" required maxlength="800"></textarea></label></fieldset>
+<fieldset><legend>2. Define a successful first release</legend>
+<label>How will you know it worked?<textarea name="outcome" required maxlength="1200" placeholder="Describe something a user should be able to do or measure."></textarea></label>
+<label>What must the first version do?<textarea name="scope" required maxlength="2200" placeholder="Include what can wait until later."></textarea></label></fieldset>
+<fieldset><legend>3. Identify dependencies</legend>
+<label>Systems, data, or integrations<textarea name="systems" required maxlength="1200" placeholder="Which tools must it work with? “Unsure” is fine."></textarea></label>
+<label>Budget, timing, and constraints<textarea name="constraints" required maxlength="1200" placeholder="Include target dates or unknowns we should investigate."></textarea></label></fieldset>
+<p>Describe the work without including passwords, access keys, private customer records, or other sensitive data. Adam can read your submission. You can request deletion by contacting him through the portfolio.</p>
+<label class="check"><input type="checkbox" name="allowAI">Allow Adam to use Amazon Bedrock to help draft this proposal from my brief. Adam reviews and publishes the final package. Leaving this unchecked selects manual review.</label>
+<button>Preview my brief</button></form>
+<div id="preview" hidden><h3>Review your answers</h3><dl id="previewText"></dl><p id="consentText"></p><button id="back" class="secondary">Edit answers</button> <button id="submit">Submit for review</button></div></section>
+<section id="detail" hidden tabindex="-1"><h2 id="detailTitle"></h2><p id="stage"></p>
+<details><summary>Submitted brief</summary><dl id="answers"></dl></details>
+<div id="release" hidden><h3>Published proposal</h3><pre id="published"></pre><button id="print" class="secondary">Print or save PDF</button></div>
+<div id="review" hidden><h3>Reviewer workspace</h3>
+<p id="contact"></p><p>Private working draft. Saving changes keeps the current published version visible to the customer.</p>
+<label>Proposal draft<textarea id="draft" rows="16" maxlength="20000"></textarea></label>
+<button id="save">Save draft</button> <button id="publish" class="secondary">Publish saved version</button>
+<h3>AI drafting assistance</h3><p id="aiStatus"></p>
+<label for="guidance">Revision instructions (optional)</label>
+<textarea id="guidance" maxlength="1600" placeholder="For example, split the integration into a discovery milestone and a pilot with acceptance tests."></textarea>
+<button id="suggest" class="secondary">Suggest from brief and saved draft</button>
+<button id="checkAI" class="secondary">Check suggestion</button>
+<div id="suggestion" hidden><pre id="suggested"></pre><button id="use" class="secondary">Use suggestion in editor</button></div>
+<p><a id="notify" hidden>Email customer the portal link</a></p></div></section></main>
+</body></html>
