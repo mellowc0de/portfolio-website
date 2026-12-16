@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.auth.us-east-1.amazoncognito.com https://*.execute-api.us-east-1.amazonaws.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Project proposals | Adam Ray Alcala</title>
-<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="./portal.v1.css">
-<script type="module" src="./portal.v1.js"></script>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="./portal.v2.css">
+<script type="module" src="./portal.v2.js"></script>
 </head>
 <body><header><a href="../">Adam Ray Alcala</a><button id="logout" hidden>Sign out</button></header>
 <main><p class="category">Consulting / Project proposals</p>
@@ -23,15 +23,15 @@
 <section id="intake" hidden><h2>Project brief</h2>
 <form id="brief">
 <fieldset><legend>1. Describe the idea</legend>
-<label>Project name<input name="title" required maxlength="120" placeholder="A short working title"></label>
-<label>What problem are you solving?<textarea name="problem" required maxlength="2000" placeholder="What happens today, and where does it break down?"></textarea></label>
-<label>Who will use it?<textarea name="users" required maxlength="800"></textarea></label></fieldset>
+<label>Project name<input name="title" required maxlength="2500" placeholder="A short working title"></label>
+<label>What problem are you solving?<textarea name="problem" required maxlength="2500" placeholder="What happens today, and where does it break down?"></textarea></label>
+<label>Who will use it?<textarea name="users" required maxlength="2500"></textarea></label></fieldset>
 <fieldset><legend>2. Define a successful first release</legend>
-<label>How will you know it worked?<textarea name="outcome" required maxlength="1200" placeholder="Describe something a user should be able to do or measure."></textarea></label>
-<label>What must the first version do?<textarea name="scope" required maxlength="2200" placeholder="Include what can wait until later."></textarea></label></fieldset>
+<label>How will you know it worked?<textarea name="outcome" required maxlength="2500" placeholder="Describe something a user should be able to do or measure."></textarea></label>
+<label>What must the first version do?<textarea name="scope" required maxlength="2500" placeholder="Include what can wait until later."></textarea></label></fieldset>
 <fieldset><legend>3. Identify dependencies</legend>
-<label>Systems, data, or integrations<textarea name="systems" required maxlength="1200" placeholder="Which tools must it work with? “Unsure” is fine."></textarea></label>
-<label>Budget, timing, and constraints<textarea name="constraints" required maxlength="1200" placeholder="Include target dates or unknowns we should investigate."></textarea></label></fieldset>
+<label>Systems, data, or integrations<textarea name="systems" required maxlength="2500" placeholder="Which tools must it work with? “Unsure” is fine."></textarea></label>
+<label>Budget, timing, and constraints<textarea name="constraints" required maxlength="2500" placeholder="Include target dates or unknowns we should investigate."></textarea></label></fieldset>
 <p>Describe the work without including passwords, access keys, private customer records, or other sensitive data. Adam can read your submission. You can request deletion by contacting him through the portfolio.</p>
 <label class="check"><input type="checkbox" name="allowAI">Allow Adam to use Amazon Bedrock to help draft this proposal from my brief. Adam reviews and publishes the final package. Leaving this unchecked selects manual review.</label>
 <button>Preview my brief</button></form>
@@ -40,12 +40,29 @@
 <details><summary>Submitted brief</summary><dl id="answers"></dl></details>
 <div id="release" hidden><h3>Published proposal</h3><pre id="published"></pre><button id="print" class="secondary">Print or save PDF</button></div>
 <div id="review" hidden><h3>Reviewer workspace</h3>
-<p id="contact"></p><p>Private working draft. Saving changes keeps the current published version visible to the customer.</p>
-<label>Proposal draft<textarea id="draft" rows="16" maxlength="20000"></textarea></label>
+<p id="contact"></p><p id="draftNote"></p>
+<div class="editor-layout"><div class="editor-column">
+<label for="draft">Proposal draft</label><textarea id="draft" rows="22" maxlength="20000" aria-describedby="draftNote"></textarea>
 <button id="save">Save draft</button> <button id="publish" class="secondary">Publish saved version</button>
+</div>
+<aside class="review-notes" aria-label="Private reviewer guidance">
+<h4>Drafting guide</h4>
+<dl>
+<dt>Outcome</dt><dd>Name the user, the task, and how success will be measured. If a baseline is missing, say who will measure it during discovery.</dd>
+<dt>First release</dt><dd>Choose the smallest workflow that delivers the stated outcome. List exclusions so the customer knows what a later phase would cover.</dd>
+<dt>Milestones</dt><dd>Pair each deliverable with an observable acceptance test and an approver. For an integration, test a representative record and a failed transfer before rollout.</dd>
+<dt>Estimates</dt><dd>Identify the dependency behind each target date or cost. Mark unconfirmed figures as assumptions and name the decision needed to firm them up.</dd>
+</dl>
+<div class="security-notes"><h4>Security and privacy review</h4>
+<ul>
+<li>Identify who can read, change, and approve each kind of record. Include an acceptance test for access boundaries.</li>
+<li>Describe data types, access, and retention using synthetic examples. Remove live records and credentials. If a secret was exposed, arrange revocation or rotation with its owner.</li>
+<li id="consentNote"></li>
+<li>Before publishing, check the customer above and read the saved draft for internal notes, unsupported claims, and sensitive details.</li>
+</ul></div></aside></div>
 <h3>AI drafting assistance</h3><p id="aiStatus"></p>
 <label for="guidance">Revision instructions (optional)</label>
-<textarea id="guidance" maxlength="1600" placeholder="For example, split the integration into a discovery milestone and a pilot with acceptance tests."></textarea>
+<textarea id="guidance" maxlength="2500" placeholder="For example, split the integration into a discovery milestone and a pilot with acceptance tests."></textarea>
 <button id="suggest" class="secondary">Suggest from brief and saved draft</button>
 <button id="checkAI" class="secondary">Check suggestion</button>
 <div id="suggestion" hidden><pre id="suggested"></pre><button id="use" class="secondary">Use suggestion in editor</button></div>

@@ -14,8 +14,9 @@ db = boto3.resource("dynamodb")
 entries = db.Table(os.environ["ENTRIES"])
 jobs = db.Table(os.environ["JOBS"])
 ID = re.compile(r"[a-f0-9-]{36}")
-FIELDS = {"title": 120, "problem": 2000, "users": 800, "outcome": 1200,
-          "scope": 2200, "systems": 1200, "constraints": 1200}
+FIELDS = ("title", "problem", "users", "outcome", "scope", "systems", "constraints")
+BRIEF_LIMIT = 2500
+DRAFT_LIMIT = 20000
 
 
 class Problem(Exception):
@@ -29,10 +30,12 @@ def reply(status, payload):
             "body": json.dumps(payload, default=int)}
 
 
-def string(data, field, limit):
+def string(data, field, limit, optional=False):
     value = data.get(field)
-    if not isinstance(value, str) or not 1 <= len(value.strip()) <= limit:
-        raise Problem(400, f"Check the {field} field (1–{limit} characters).")
+    # HTML maxlength and the browser counter both use UTF-16 code units.
+    if (not isinstance(value, str) or len(value.encode("utf-16-le")) // 2 > limit
+            or (not optional and not value.strip())):
+        raise Problem(400, f"Check the {field} field. Maximum {limit:,} characters.")
     return value.strip()
 
 
@@ -61,7 +64,7 @@ def listing(owner, reviewer, cursor):
 
 
 def create(owner, data, access):
-    brief = {name: string(data, name, limit) for name, limit in FIELDS.items()}
+    brief = {name: string(data, name, BRIEF_LIMIT) for name in FIELDS}
     if type(data.get("allowAI")) is not bool or not ID.fullmatch(str(data.get("requestId", ""))):
         raise Problem(400, "Invalid submission.")
     key = {"owner": owner, "id": "p-" + data["requestId"]}
@@ -106,15 +109,13 @@ def edit(key, item, data):
     action = data.get("action")
     values = {":v": revision, ":one": 1}
     if action == "save":
-        values[":draft"] = string(data, "draft", 20000)
+        values[":draft"] = string(data, "draft", DRAFT_LIMIT)
         change = "draft=:draft"
     elif action == "publish" and item.get("draft"):
         values.update({":snapshot": item["draft"], ":now": datetime.now(timezone.utc).isoformat()})
         change = "published=:snapshot, released=:now"
     elif action == "suggest" and item["allowAI"]:
-        guidance = data.get("guidance", "")
-        if not isinstance(guidance, str) or len(guidance) > 1600:
-            raise Problem(400, "Revision instructions must be under 1,601 characters.")
+        guidance = string(data, "guidance", BRIEF_LIMIT, optional=True) if "guidance" in data else ""
         now = int(time.time())
         if item.get("aiAfter", 0) > now:
             raise Problem(429, "Wait before requesting another suggestion.")
@@ -141,7 +142,8 @@ def handle(event):
     reviewer = "reviewers" in groups
     method, path = ctx["http"]["method"], event["rawPath"]
     body = event.get("body") or "{}"
-    if len(body.encode()) > 90000 or event.get("isBase64Encoded"):
+    # Includes a full draft with every character JSON-escaped as six ASCII bytes.
+    if len(body.encode()) > 128 * 1024 or event.get("isBase64Encoded"):
         raise Problem(413, "Request too large.")
     data = json.loads(body)
     if not isinstance(data, dict):
