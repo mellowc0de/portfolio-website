@@ -23,7 +23,7 @@ jobs:
           node --check script.js
       - name: Check proposal portal and access rules
         run: |
-          node --check proposals/portal.v1.js
+          node --check proposals/portal.v2.js
           python3 .github/portal/stack.py > /dev/null
           python3 -m venv "$RUNNER_TEMP/portal-check"
           "$RUNNER_TEMP/portal-check/bin/python" -m pip install boto3
